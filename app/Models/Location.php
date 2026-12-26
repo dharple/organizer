@@ -39,15 +39,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Location extends BaseModel
 {
     /**
-     * The attributes that should be cast.
-     *
-     * @var array<string, string>
-     */
-    protected $casts = [
-        'hide_from_search' => 'boolean',
-    ];
-
-    /**
      * Whether the model uses created_at and updated_at columns.
      *
      * @var bool
@@ -84,6 +75,18 @@ class Location extends BaseModel
     public function boxes(): HasMany
     {
         return $this->hasMany(Box::class, 'location_id');
+    }
+
+    /**
+     * The attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'hide_from_search' => 'boolean',
+        ];
     }
 
     /**

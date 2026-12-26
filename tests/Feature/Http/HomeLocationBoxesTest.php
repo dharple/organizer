@@ -53,7 +53,7 @@ class HomeLocationBoxesTest extends TestCase
             ->assertSee('Holiday Lights')
             ->assertSee('Sterilite 18qt')
             ->assertDontSee('Old Taxes')
-            ->assertDontSee('<html', false);
+            ->assertDontSeeHtml('<html');
     }
 
     /**

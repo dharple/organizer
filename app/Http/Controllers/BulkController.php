@@ -14,7 +14,6 @@ namespace App\Http\Controllers;
 use App\Http\Requests\ExportRequest;
 use App\Services\ExportService;
 use Exception;
-use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Response;
 use Illuminate\View\View;
 

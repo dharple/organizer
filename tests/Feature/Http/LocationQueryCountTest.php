@@ -109,8 +109,8 @@ class LocationQueryCountTest extends TestCase
         Box::create(['label' => 'Gone', 'location_id' => $location->id, 'box_model_id' => $model->id])->delete();
 
         $this->actingAs($this->user);
-        $this->get('/location/showAll')->assertSee('1 Box</a>', false)->assertDontSee('2 Boxes');
-        $this->get('/box/model/showAll')->assertSee('1 Box</a>', false)->assertDontSee('2 Boxes');
+        $this->get('/location/showAll')->assertSeeHtml('1 Box</a>')->assertDontSee('2 Boxes');
+        $this->get('/box/model/showAll')->assertSeeHtml('1 Box</a>')->assertDontSee('2 Boxes');
     }
 
     /**

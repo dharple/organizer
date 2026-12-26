@@ -51,7 +51,7 @@ class SeparatorTest extends TestCase
     {
         $result = Separator::generate('Hello', 20);
         $this->assertStringContainsString('[ Hello ]', $result);
-        $this->assertSame(20, strlen((string) $result));
+        $this->assertSame(20, strlen($result));
 
         // phpcs:ignore Squiz.PHP.CommentedOutCode.Found
         // For center: left padding = ceil((20 - 9) / 2) = ceil(5.5) = 6, right = 5
@@ -76,7 +76,7 @@ class SeparatorTest extends TestCase
     {
         $result = Separator::generate('Hello', 20, Separator::ALIGN_LEFT);
         $this->assertStringContainsString('[ Hello ]', $result);
-        $this->assertSame(20, strlen((string) $result));
+        $this->assertSame(20, strlen($result));
         // Left-aligned: ALIGN_WIDTH (5) dashes before the title
         $this->assertStringStartsWith(str_repeat('-', Separator::ALIGN_WIDTH), $result);
     }
@@ -88,7 +88,7 @@ class SeparatorTest extends TestCase
     {
         $result = Separator::generate('Hello', 20, Separator::ALIGN_RIGHT);
         $this->assertStringContainsString('[ Hello ]', $result);
-        $this->assertSame(20, strlen((string) $result));
+        $this->assertSame(20, strlen($result));
         // Right-aligned: ALIGN_WIDTH (5) dashes after the title
         $this->assertStringEndsWith(str_repeat('-', Separator::ALIGN_WIDTH), $result);
     }

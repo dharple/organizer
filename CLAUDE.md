@@ -98,7 +98,7 @@ vendor/bin/phpunit --filter <pattern> # Run unit tests matching a given pattern
 
 **Login throttling:** `POST /login` uses the `login` rate limiter defined in `AppServiceProvider`: 3/minute per IP and 5/minute per email, configured under `custom.throttling.login` in `config/custom.php`. The email limit is the backstop if the client IP is forged or rotated. `POST /profile` checks the current password, so it uses the `password-change` limiter: 5/minute per user, configured under `custom.throttling.password_change`.
 
-**Password policy:** Set once with `Password::defaults()` in `AppServiceProvider`, and used by the profile form and `user:add`: at least 12 characters, and not in a known breach. The breach check calls `api.pwnedpasswords.com`, sending only the first five characters of the SHA-1 hash, and passes if the service is unreachable. Tests must fake it with `Http::fake()`.
+**Password policy:** Set once with `Password::defaults()` in `AppServiceProvider`, and used by the profile form and `user:add`: a minimum length from `custom.password.min` in `config/custom.php`, and not in a known breach. The breach check calls `api.pwnedpasswords.com`, sending only the first five characters of the SHA-1 hash, and passes if the service is unreachable. Tests must fake it with `Http::fake()`.
 
 **Proxies:** `App\Http\Middleware\TrustProxies` replaces the framework's middleware. `config/trustedproxy.php` reads `TRUSTED_PROXIES` and `TRUSTED_PROXY_CLIENT_IP_HEADER`. With neither set, the framework trusts all proxies on Laravel Cloud (also Forge and Vapor), and Laravel Cloud uses `CF-Connecting-IP` as the visitor's IP. When moving to another host behind a proxy, set `TRUSTED_PROXIES`, or every visitor shares the proxy's IP.
 

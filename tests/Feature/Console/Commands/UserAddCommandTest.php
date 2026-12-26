@@ -55,11 +55,11 @@ class UserAddCommandTest extends TestCase
     }
 
     /**
-     * Rejects missing passwords and those shorter than 12 characters.
+     * Rejects missing passwords and those shorter than 15 characters.
      */
     public function testRejectsShortPassword(): void
     {
-        foreach ([null, '', 'elevenchars'] as $password) {
+        foreach ([null, '', 'fourteen chars'] as $password) {
             $this->artisan('user:add', ['email' => self::EMAIL])
                 ->expectsQuestion('Password', $password)
                 ->assertFailed();

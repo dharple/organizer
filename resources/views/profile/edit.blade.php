@@ -21,7 +21,8 @@
         </div>
         <div class="mb-3">
             <label for="password" class="form-label">Password</label>
-            <input type="password" class="form-control password-field @error('password') is-invalid @enderror" id="password" name="password" autocomplete="new-password" required>
+            <input type="password" class="form-control password-field @error('password') is-invalid @enderror" id="password" name="password" autocomplete="new-password" minlength="{{ config('custom.password.min') }}" aria-describedby="passwordHelp" required>
+            <div id="passwordHelp" class="form-text">Use at least {{ config('custom.password.min') }} characters.</div>
             @error('password')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
         <div class="mb-3">

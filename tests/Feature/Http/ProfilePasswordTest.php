@@ -94,13 +94,14 @@ class ProfilePasswordTest extends TestCase
     }
 
     /**
-     * Rejects new passwords shorter than 12 characters.
+     * Rejects new passwords shorter than 15 characters.
      */
     public function testRejectsShortPassword(): void
     {
         $this->fakeBreachedPassword('something else');
 
-        $this->changePassword(self::CURRENT, 'elevenchars')->assertSessionHasErrors('password');
+        $this->changePassword(self::CURRENT, 'fourteen chars')
+            ->assertSessionHasErrors(['password' => 'The password field must be at least 15 characters.']);
 
         $this->assertTrue(Hash::check(self::CURRENT, $this->user->fresh()->password));
     }

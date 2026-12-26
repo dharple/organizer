@@ -30,7 +30,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Password::defaults(fn () => Password::min(12)->uncompromised());
+        Password::defaults(fn () => Password::min(config('custom.password.min'))->uncompromised());
 
         RateLimiter::for('login', $this->limitLogins(...));
         RateLimiter::for('password-change', $this->limitPasswordChanges(...));

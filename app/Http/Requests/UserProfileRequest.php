@@ -38,14 +38,16 @@ class UserProfileRequest extends FormRequest
     {
         return [
             'current_password' => [
+                'bail',
                 'required',
+                'string',
                 function ($attribute, $value, $fail) {
                     if (!Hash::check($value, Auth::user()->password)) {
                         $fail('Password does not match our records');
                     }
                 },
             ],
-            'password'         => ['required', 'confirmed', Password::min(8)],
+            'password'         => ['required', 'confirmed', Password::defaults()],
         ];
     }
 }

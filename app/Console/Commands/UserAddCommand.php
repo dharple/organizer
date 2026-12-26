@@ -16,6 +16,8 @@ use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rules\Password;
 
 /**
  * Creates a new application user.
@@ -34,10 +36,18 @@ class UserAddCommand extends Command
         $user->roles    = ['ROLE_USER'];
 
         $password = (string) $this->secret('Password');
-        if (strlen($password) < 8) {
-            $this->error('Password must be at least 8 characters.');
+
+        $validator = Validator::make(
+            ['password' => $password],
+            ['password' => ['required', 'string', Password::defaults()]]
+        );
+        if ($validator->fails()) {
+            foreach ($validator->errors()->all() as $message) {
+                $this->error($message);
+            }
             return self::FAILURE;
         }
+
         $user->password = Hash::make($password);
 
         $user->save();

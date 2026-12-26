@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Updated 3rd party dependencies.
 
+### Security
+
+- Fixed a login error that revealed whether an email had an account.
+- New passwords must be at least 12 characters, and not appear in known data
+  breaches (checked using Have I Been Pwned).
+- Throttled password changes.
+
 ## [2.1.0] - 2026-11-22
 
 ### Added

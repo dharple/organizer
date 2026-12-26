@@ -18,6 +18,7 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 /**
  * Application service provider.
@@ -29,7 +30,10 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        Password::defaults(fn () => Password::min(12)->uncompromised());
+
         RateLimiter::for('login', $this->limitLogins(...));
+        RateLimiter::for('password-change', $this->limitPasswordChanges(...));
     }
 
     /**
@@ -49,6 +53,17 @@ class AppServiceProvider extends ServiceProvider
         ];
 
         return array_map(fn (Limit $limit) => $limit->response($this->respondToThrottledLogin(...)), $limits);
+    }
+
+    /**
+     * Returns the limit applied to password changes, which check the current
+     * password.
+     */
+    private function limitPasswordChanges(Request $request): Limit
+    {
+        return Limit::perSecond(...config('custom.throttling.password_change'))
+            ->by((string) $request->user()?->getAuthIdentifier())
+            ->response($this->respondToThrottledPasswordChange(...));
     }
 
     /**
@@ -73,5 +88,24 @@ class AppServiceProvider extends ServiceProvider
         return redirect()->route('login')
             ->withErrors(['email' => 'Too many login attempts. Please try again in ' . $seconds . ' seconds.'])
             ->onlyInput('email');
+    }
+
+    /**
+     * Returns to the profile form with an error when attempts are throttled.
+     *
+     * @param Request                   $request
+     * @param array<string, int|string> $headers
+     */
+    private function respondToThrottledPasswordChange(Request $request, array $headers): RedirectResponse
+    {
+        Log::warning('Password change attempts throttled', [
+            'ip'   => $request->ip(),
+            'user' => $request->user()?->getAuthIdentifier(),
+        ]);
+
+        $seconds = (int) ($headers['Retry-After'] ?? 60);
+
+        return redirect()->route('profile.edit')
+            ->withErrors(['current_password' => 'Too many attempts. Please try again in ' . $seconds . ' seconds.']);
     }
 }

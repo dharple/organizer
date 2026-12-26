@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed unused web routes to the private storage folder.
 - Content-Security-Policy no longer allows every script and stylesheet on
   cdnjs, only the ones that the app uses.
+- Browsers on other sites can no longer read export API responses.
 
 ## [2.1.0] - 2026-11-22
 

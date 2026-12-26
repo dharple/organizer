@@ -18,6 +18,7 @@ use App\Support\Serializer\BoxNormalizer;
 use App\Support\Serializer\EntityNormalizer;
 use Exception;
 use Illuminate\Support\Facades\Log;
+use PhpOffice\PhpSpreadsheet\Cell\StringValueBinder;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Csv as CsvWriter;
 use PhpOffice\PhpSpreadsheet\Writer\Html as HtmlWriter;
@@ -49,6 +50,21 @@ class ExportService
         YamlEncoder::YAML_INDENT   => 0,
         YamlEncoder::YAML_INLINE   => 10,
     ];
+
+    /**
+     * Prefixes text that a spreadsheet program may treat as a formula with a
+     * single quote.
+     *
+     * CSV has no cell types, so this is the only way to mark it as text.
+     */
+    protected function escapeFormula(mixed $value): mixed
+    {
+        if (is_string($value) && preg_match('/^[=+\-@\t\r\n]/', $value)) {
+            return "'" . $value;
+        }
+
+        return $value;
+    }
 
     /**
      * Exports data according to the given options and returns the response.
@@ -137,7 +153,17 @@ class ExportService
 
         $headerRow = array_keys($data[array_key_first($data)]);
 
+        if ($options['format'] == 'csv') {
+            $data = array_map(fn(array $row) => array_map($this->escapeFormula(...), $row), $data);
+        }
+
+        // Stores text as text, so that nothing is evaluated as a formula.
+        // Box numbers stay numeric.
+        $binder = new StringValueBinder();
+        $binder->setNumericConversion(false);
+
         $spreadsheet = new Spreadsheet();
+        $spreadsheet->setValueBinder($binder);
         $spreadsheet->getProperties()
             ->setCompany('Organizer')
             ->setCreator('Organizer')

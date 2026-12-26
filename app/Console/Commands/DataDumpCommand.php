@@ -35,7 +35,7 @@ class DataDumpCommand extends Command
     /**
      * Execute the console command.
      */
-    public function handle()
+    public function handle(): int
     {
         if ($this->getOutput()->isVerbose()) {
             $this->info(Separator::generate(title: date('c')));
@@ -47,6 +47,7 @@ class DataDumpCommand extends Command
         }
 
         $verbosityFlag = $this->getVerbosityFlag();
+        $failed = [];
 
         foreach (config('custom.dump.exports') as $row) {
             $options = [
@@ -68,7 +69,16 @@ class DataDumpCommand extends Command
                 $this->newLine();
             }
 
-            $this->call(static::SUB_COMMAND, $options);
+            if ($this->call(static::SUB_COMMAND, $options) !== self::SUCCESS) {
+                $failed[] = $row['type'] . ' ' . $row['format'];
+            }
         }
+
+        if ($failed !== []) {
+            $this->error('Failed exports: ' . implode(', ', $failed));
+            return self::FAILURE;
+        }
+
+        return self::SUCCESS;
     }
 }

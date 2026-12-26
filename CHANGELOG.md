@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Adding a user now asks for the password twice, to catch typos.
+- `data:dump` now reports a failure if any of its exports fail.
 - Updated 3rd party dependencies.
 
 ### Security
@@ -18,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - New passwords must be at least 15 characters, and not appear in known data
   breaches (checked using Have I Been Pwned).
 - Throttled password changes.
+- Spreadsheet exports no longer treat text as formulas.  In CSV exports, text
+  starting with `=`, `+`, `-`, `@`, a tab, or a line break now gets a leading
+  single quote.
 
 ## [2.1.0] - 2026-11-22
 

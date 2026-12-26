@@ -32,7 +32,8 @@ class UserAddCommandTest extends TestCase
         Http::fake(['api.pwnedpasswords.com/*' => Http::response('')]);
 
         $this->artisan('user:add', ['email' => self::EMAIL])
-            ->expectsQuestion('Password', self::PASSWORD)
+            ->expectsQuestion('Set password to', self::PASSWORD)
+            ->expectsQuestion('Confirm password', self::PASSWORD)
             ->assertSuccessful();
 
         $this->assertTrue(Hash::check(self::PASSWORD, User::sole()->password));
@@ -47,8 +48,23 @@ class UserAddCommandTest extends TestCase
         Http::fake(['api.pwnedpasswords.com/*' => Http::response($suffix . ':42')]);
 
         $this->artisan('user:add', ['email' => self::EMAIL])
-            ->expectsQuestion('Password', self::PASSWORD)
+            ->expectsQuestion('Set password to', self::PASSWORD)
+            ->expectsQuestion('Confirm password', self::PASSWORD)
             ->expectsOutputToContain('data leak')
+            ->assertFailed();
+
+        $this->assertSame(0, User::count());
+    }
+
+    /**
+     * Rejects a password that does not match its confirmation.
+     */
+    public function testRejectsMismatchedConfirmation(): void
+    {
+        $this->artisan('user:add', ['email' => self::EMAIL])
+            ->expectsQuestion('Set password to', self::PASSWORD)
+            ->expectsQuestion('Confirm password', 'something else entirely')
+            ->expectsOutput('The password field confirmation does not match.')
             ->assertFailed();
 
         $this->assertSame(0, User::count());
@@ -61,7 +77,8 @@ class UserAddCommandTest extends TestCase
     {
         foreach ([null, '', 'fourteen chars'] as $password) {
             $this->artisan('user:add', ['email' => self::EMAIL])
-                ->expectsQuestion('Password', $password)
+                ->expectsQuestion('Set password to', $password)
+                ->expectsQuestion('Confirm password', $password)
                 ->assertFailed();
         }
 

@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Adding a user now asks for the password twice, to catch typos.
 - Updated 3rd party dependencies.
 
 ### Security

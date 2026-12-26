@@ -11,13 +11,12 @@
 
 namespace App\Console\Commands;
 
+use App\Console\Concerns\PromptsForPassword;
 use App\Models\User;
 use Illuminate\Console\Attributes\Description;
 use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Validator;
-use Illuminate\Validation\Rules\Password;
 
 /**
  * Creates a new application user.
@@ -26,6 +25,8 @@ use Illuminate\Validation\Rules\Password;
 #[Signature('user:add {email : Email address}')]
 class UserAddCommand extends Command
 {
+    use PromptsForPassword;
+
     /**
      * Executes the command.
      */
@@ -35,16 +36,9 @@ class UserAddCommand extends Command
         $user->email    = $this->argument('email');
         $user->roles    = ['ROLE_USER'];
 
-        $password = (string) $this->secret('Password');
+        $password = $this->promptForPassword();
 
-        $validator = Validator::make(
-            ['password' => $password],
-            ['password' => ['required', 'string', Password::defaults()]]
-        );
-        if ($validator->fails()) {
-            foreach ($validator->errors()->all() as $message) {
-                $this->error($message);
-            }
+        if ($password === null) {
             return self::FAILURE;
         }
 

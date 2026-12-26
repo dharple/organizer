@@ -28,6 +28,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   starting with `=`, `+`, `-`, `@`, a tab, or a line break now gets a leading
   single quote.
 - Removed unused web routes to the private storage folder.
+- Content-Security-Policy no longer allows every script and stylesheet on
+  cdnjs, only the ones that the app uses.
 
 ## [2.1.0] - 2026-11-22
 

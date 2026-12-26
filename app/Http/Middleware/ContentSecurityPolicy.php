@@ -13,6 +13,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Vite;
 use Symfony\Component\HttpFoundation\Response;
 
 /**
@@ -40,15 +41,21 @@ class ContentSecurityPolicy
      */
     public function handle(Request $request, Closure $next): Response
     {
+        // A fresh nonce on every response allows the layout's script and
+        // stylesheet tags, which read it from Vite::cspNonce(), so it has to be
+        // set before the page renders.  It also lets Cloudflare tag the inline
+        // JavaScript Detections script it injects; Cloudflare reads the nonce
+        // from the header.
+        $nonce = Vite::useCspNonce(base64_encode(random_bytes(16)));
+
         $response = $next($request);
 
         $directives = (array) config('custom.csp.directives', []);
 
-        // A fresh nonce on every response lets Cloudflare tag the inline
-        // JavaScript Detections script it injects; Cloudflare reads the
-        // nonce from this header.
-        if (isset($directives['script-src'])) {
-            $directives['script-src'][] = "'nonce-" . base64_encode(random_bytes(16)) . "'";
+        foreach (['script-src', 'style-src'] as $name) {
+            if (isset($directives[$name])) {
+                $directives[$name][] = "'nonce-" . $nonce . "'";
+            }
         }
 
         $policy = $this->buildPolicy($directives);

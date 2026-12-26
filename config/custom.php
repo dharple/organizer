@@ -11,6 +11,11 @@ return [
     | browser logs violations to the console instead of blocking them; use
     | that locally, where Laravel's debug error pages rely on inline scripts.
     |
+    | Scripts and stylesheets from other sites need the nonce that the
+    | middleware adds to script-src and style-src, so that the policy doesn't
+    | allow everything on a shared CDN.  Fonts can't use a nonce, so font-src
+    | lists the CDN for Font Awesome.
+    |
     | Bootstrap's CSS uses data: SVGs for some icons, so img-src allows data:.
     | Profile avatars come from Gravatar (see App\Support\Gravatar).
     |
@@ -20,8 +25,8 @@ return [
         'report_only' => (bool) env('CSP_REPORT_ONLY', false),
         'directives' => [
             'default-src'     => ["'self'"],
-            'script-src'      => ["'self'", 'https://cdnjs.cloudflare.com'],
-            'style-src'       => ["'self'", 'https://cdnjs.cloudflare.com'],
+            'script-src'      => ["'self'"],
+            'style-src'       => ["'self'"],
             'font-src'        => ["'self'", 'https://cdnjs.cloudflare.com'],
             'img-src'         => ["'self'", 'data:', 'https://www.gravatar.com'],
             'connect-src'     => ["'self'"],

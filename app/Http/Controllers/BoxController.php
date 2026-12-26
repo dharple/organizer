@@ -86,7 +86,8 @@ class BoxController extends Controller
      */
     public function search(Request $request): View
     {
-        $query = $request->get('q');
+        $query = $request->query('q');
+        $query = is_string($query) ? mb_substr($query, 0, config('custom.search.max_length')) : null;
         $boxes = $this->findByKeyword($query);
 
         return view('box.search', [
@@ -190,11 +191,15 @@ class BoxController extends Controller
      */
     protected function findByKeyword(?string $keyword): array
     {
+        // A leading or trailing separator would leave an empty keyword, which
+        // matches every box.
+        $keyword = trim((string) $keyword, " \n\r\t\v\f\0,");
         if (empty($keyword)) {
             return [];
         }
 
-        $keywords = preg_split('/[\s,]+/', trim($keyword)) ?: [$keyword];
+        $keywords = preg_split('/[\s,]+/', $keyword) ?: [$keyword];
+        $keywords = array_slice($keywords, 0, config('custom.search.max_keywords'));
         $single = count($keywords) === 1;
         if (!$single) {
             $keywords[] = $keyword;

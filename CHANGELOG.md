@@ -11,7 +11,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Adding a user now asks for the password twice, to catch typos.
 - `data:dump` now reports a failure if any of its exports fail.
+- Limited searches to 200 characters and 10 keywords.
 - Updated 3rd party dependencies.
+
+### Fixed
+
+- Fixed searches that start or end with a comma, which matched every box.
 
 ### Security
 
@@ -22,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Spreadsheet exports no longer treat text as formulas.  In CSV exports, text
   starting with `=`, `+`, `-`, `@`, a tab, or a line break now gets a leading
   single quote.
+- Removed unused web routes to the private storage folder.
 
 ## [2.1.0] - 2026-11-22
 

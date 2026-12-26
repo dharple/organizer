@@ -98,6 +98,22 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Search
+    |--------------------------------------------------------------------------
+    |
+    | Limits the work done by one search, since every keyword runs its own
+    | queries.  Longer searches are shortened, and keywords past the limit only
+    | count as part of the whole phrase.
+    |
+    */
+
+    'search' => [
+        'max_length' => 200,
+        'max_keywords' => 10,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Throttling
     |--------------------------------------------------------------------------
     |

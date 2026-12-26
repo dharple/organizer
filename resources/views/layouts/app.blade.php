@@ -94,7 +94,7 @@
                             </li>
                         </ul>
                         <form class="d-lg-flex d-none" role="search" action="{{ route('box.search') }}" data-bs-theme="light">
-                            <input class="form-control me-2 " type="search" placeholder="Search" aria-label="Search" name="q">
+                            <input class="form-control me-2 " type="search" placeholder="Search" aria-label="Search" name="q" maxlength="{{ config('custom.search.max_length') }}">
                             <button class="btn btn-outline-success" type="submit">Search</button>
                         </form>
                     @endauth
@@ -122,7 +122,7 @@
                         <div class="col mb-3">
                             <form class="form-inline" action="{{ route('box.search') }}">
                                 <div class="input-group">
-                                    <input class="form-control me-sm-2" type="search" placeholder="Search" aria-label="Search" name="q">
+                                    <input class="form-control me-sm-2" type="search" placeholder="Search" aria-label="Search" name="q" maxlength="{{ config('custom.search.max_length') }}">
                                     <button class="btn btn-outline-primary" type="submit"><i class="fas fa-search"></i></button>
                                     <a class="btn btn-outline-primary ms-4" href="{{ route('box.create') }}"><i class="fas fa-plus"></i></a>
                                 </div>

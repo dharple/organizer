@@ -42,13 +42,16 @@ class LoginThrottleTest extends TestCase
     }
 
     /**
-     * Migrates a fresh in-memory database.
+     * Migrates a fresh in-memory database, and speeds up failed logins.
      */
     protected function setUp(): void
     {
         parent::setUp();
 
         $this->artisan('migrate')->assertSuccessful();
+
+        // These tests don't depend on the padding of failed logins.
+        config(['auth.timebox_duration' => 1000]);
     }
 
     /**

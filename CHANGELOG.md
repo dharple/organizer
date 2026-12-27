@@ -31,6 +31,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Content-Security-Policy no longer allows every script and stylesheet on
   cdnjs, only the ones that the app uses.
 - Browsers on other sites can no longer read export API responses.
+- Failed logins now take the same time whether or not the email has an account.
 
 ## [2.1.0] - 2026-11-22
 

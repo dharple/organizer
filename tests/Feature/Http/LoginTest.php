@@ -21,6 +21,19 @@ class LoginTest extends TestCase
     }
 
     /**
+     * Pads failed logins for unknown emails, which skip the password check, so
+     * that they take as long as those for known emails.
+     */
+    public function testFailedLoginsArePadded(): void
+    {
+        $start = hrtime(true);
+        $this->post('/login', ['email' => 'unknown@example.com', 'password' => 'wrong'])
+            ->assertSessionHasErrors('email');
+
+        $this->assertGreaterThanOrEqual(500, (hrtime(true) - $start) / 1e6);
+    }
+
+    /**
      * Still accepts passwords that predate the current password policy.
      */
     public function testLogsInWithShortPassword(): void

@@ -4,7 +4,7 @@
 
 @section('body_full')
 <div class="container login-window">
-    <div class="row mb-3">
+    <div class="row mt-5">
         <div class="col">
             @auth
                 <form id="logout-form" method="POST" action="{{ route('logout') }}" class="mb-3">
